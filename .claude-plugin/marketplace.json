@@ -1,6 +1,6 @@
 {
   "name": "sneat-ai",
-  "description": "Agent skills published by Sneat and Sneat Developer Platform projects",
+  "description": "Agent skills for Sneat App and Sneat Developer Platform projects",
   "owner": {
     "name": "Sneat.co"
   },
@@ -8,7 +8,7 @@
     {
       "name": "sneat",
       "source": "./",
-      "description": "Operate Sneat.app through the sneat CLI"
+      "description": "Use Sneat App through Sneat CLI or Sneat MCP"
     },
     {
       "name": "wb",
