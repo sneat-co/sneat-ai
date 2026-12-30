@@ -1,37 +1,17 @@
 # sneat-ai
 
-AI skills for [Sneat.app](https://sneat.app).
+AI skills for [Sneat App](https://sneat.app).
 
-These skills are **thin integrations** that expose Sneat capabilities to
-external AI agents (Claude Code, future ChatGPT integrations, coding and
-reasoning agents) by invoking [`sneat-cli`](https://github.com/sneat-co/sneat-cli).
-They contain no business logic — everything goes through the CLI into the
-Typed Sneat Actions and application facades:
-
-```text
-Claude Code / AI Agent
-        │
-        ▼
-  Sneat AI Skill        (this repo — skills/<name>/SKILL.md)
-        │
-        ▼
-    sneat-cli
-        │
-        ▼
-Typed Sneat Actions     (conversational runtime action specification)
-        │
-        ▼
-Application Facades
-        │
-        ▼
-  DALgo Datastore
-```
+The Sneat App skill helps agents understand the request, choose the right Space and
+use [Sneat CLI](https://github.com/sneat-co/sneat-cli) or an authorized Sneat MCP
+connection. The selected interface supplies the available operations and enforces
+permissions and validation.
 
 ## Skills
 
 | Skill | Purpose |
 |---|---|
-| [`sneat`](skills/sneat/SKILL.md) | Turn natural language (EN/RU/mixed) into Sneat actions through the Action Protocol (`sneat action new/add/commit`, `sneat context`, `sneat query`): shopping lists, schedules, birthdays — validated and committed by the Sneat backend. |
+| [`sneat`](skills/sneat/SKILL.md) | Use Sneat App lists, calendars, contacts, birthdays and assets through Sneat CLI or Sneat MCP, in English, Russian or mixed language, as supported by the selected interface. |
 | [WB skill set](https://github.com/sneat-dev/wb/tree/main/ai/skills) | Use every public WB command through compact skills, then compose safe code changes and dependency campaigns with minimal duplicate CI. Canonical source lives in `sneat-dev/wb`; this repository only indexes it. |
 
 ## Installation (Claude Code)
@@ -54,9 +34,10 @@ For local development, validate the marketplace and its local `sneat` plugin:
 claude plugin validate .
 ```
 
-The `sneat` plugin requires the `sneat` CLI on PATH (`go build ./cmd/sneat` in
-[sneat-cli](https://github.com/sneat-co/sneat-cli)). The `wb` plugin requires a
-current [`wb`](https://github.com/sneat-dev/wb) CLI on PATH.
+For CLI use, install the `sneat` CLI on PATH and sign in to Sneat App. For MCP
+use, connect Sneat App in a client that exposes its MCP tools and grant access
+to the Spaces you want to use. The `wb` plugin requires a current
+[`wb`](https://github.com/sneat-dev/wb) CLI on PATH.
 
 ## Installation (Codex and Agent Skills clients)
 
@@ -90,15 +71,12 @@ Everything else has a home elsewhere:
 | Web/mobile UI, the sneat.ai website | `sneat-co/sneat-apps`, `sneat-co/sneat-ai-website` |
 | Composition root / wiring | `sneat-co/sneat-go` |
 
-A skill that needs a capability the CLI does not have reports the gap; it never
-re-implements it here.
+The Sneat App skill reports a gap when the selected interface lacks a capability.
 
 ## Design notes
 
 - Skills follow the same layout as [SpecStudio skills](https://github.com/specscore/specstudio-skills):
   `skills/<name>/SKILL.md` with YAML frontmatter (`name`, `description`).
-- Skills must stay thin: reuse the Typed Action Specification
-  (`sneat convo actions --json`), the CLI, and the application facades.
-- Future skills (candidates, not commitments): per-extension skills
-  (`sneat-lists`, `sneat-calendar`) scoped like extension-specific bots;
-  an MCP server generated from the same action specification.
+- Keep `skills/sneat` identical to the CLI's bundled `ai/skills/sneat`.
+  Follow the installed CLI command help or the tools exposed by the active MCP
+  connection for operation details.
