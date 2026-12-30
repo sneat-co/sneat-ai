@@ -1,6 +1,6 @@
 {
   "name": "sneat",
-  "description": "Operate Sneat.app through the sneat CLI",
+  "description": "Use Sneat App through Sneat CLI or Sneat MCP",
   "author": {
     "name": "Sneat.co"
   },
